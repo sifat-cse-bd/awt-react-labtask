@@ -30,8 +30,8 @@ export default function StudentCard({ name, id, avatar, gpa, major, courses }: S
             <div className="student-courses">
                 {courses?.map((course) => (
                     <CourseTag
-                        key={course.courseName}
-                        courseName={course.courseName}
+                        key={course.name}
+                        name={course.name}
                         color={course.color}
                     />
                 ))}
