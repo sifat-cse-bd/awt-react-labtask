@@ -1,17 +1,13 @@
-import CourseTag from "./CourseTag";
+import CourseTag, {type CourseTagProps} from "./CourseTag";
 import StatBadge from "./StatBadge";
 
-interface StudentCourse {
-    name: string;
-    color: string;
-}
 interface StudentCardProps {
     name: string;
     id: string | number;
     avatar: string;
     gpa: number;
     major: string;
-    courses?: StudentCourse[];
+    courses?: CourseTagProps[];
 }
 
 export default function StudentCard({ name, id, avatar, gpa, major, courses }: StudentCardProps) {
@@ -34,8 +30,8 @@ export default function StudentCard({ name, id, avatar, gpa, major, courses }: S
             <div className="student-courses">
                 {courses?.map((course) => (
                     <CourseTag
-                        key={course.name}
-                        courseName={course.name}
+                        key={course.courseName}
+                        courseName={course.courseName}
                         color={course.color}
                     />
                 ))}
